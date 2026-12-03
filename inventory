@@ -1,3 +1,7 @@
+[ubuntu_servers]
 192.168.88.20
 192.168.88.22
 192.168.88.24
+
+[ubuntu_servers:vars]
+ansible_python_interpreter=/usr/bin/python3.12
