@@ -1,7 +1,22 @@
-[ubuntu_servers]
+[web_servers]
 192.168.88.20
+192.168.88.16 ansible_python_interpreter=/usr/bin/python3.9
+
+[db_servers]
 192.168.88.22
+
+[file_servers]
 192.168.88.24
 
-[ubuntu_servers:vars]
+[web_servers:vars]
 ansible_python_interpreter=/usr/bin/python3.12
+
+[db_servers:vars]
+ansible_python_interpreter=/usr/bin/python3.12
+
+[file_servers:vars]
+ansible_python_interpreter=/usr/bin/python3.12
+
+
+
+

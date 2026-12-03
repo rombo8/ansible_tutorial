@@ -1,20 +1,21 @@
----
+become: true
 
-- hosts: all
-  become: true
-  tasks:
+tasks:
 
-  - name: update repository index
+  - name: Install Apache and PHP for Ubuntu servers
     apt:
+      name:
+        - apache2
+        - libapache2-mod-php
+      state: latest
       update_cache: yes
+    when: ansible_distribution == "Ubuntu"
 
-  - name: intall apache2 package
-    apt:
-      name: apache2
+  - name: Install Apache and PHP for CentOS servers
+    dnf:
+      name:
+        - httpd
+        - php
       state: latest
-
-
-  - name: add php support for appache
-    apt:
-      name: libapache2-mod-php
-      state: latest
+      update_cache: yes
+    when: ansible_distribution == "CentOS"
